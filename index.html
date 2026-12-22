@@ -79,6 +79,44 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.06em}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--panel)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.demo{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px;margin-top:28px}
+.demo h3{font-size:24px;margin:6px 0 8px}
+.demo .note{color:var(--muted);font-size:14px;max-width:70ch}
+.demo .badge{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4ade80}
+.demo .badge.sim{color:var(--accent)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.ctl input,.ctl select,.demo textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;font-size:15px;min-width:0}
+.ctl input{flex:1 1 180px}
+.ctl input:focus,.ctl select:focus,.demo textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn.sm{padding:10px 18px;font-size:14px;background:transparent;color:var(--text);cursor:pointer;font-family:inherit}
+.btn.sm.solid{background:var(--accent);color:#1a0d08}
+.rx-meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:10px}
+#rx-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;max-height:420px;overflow:auto;padding:2px}
+#rx-list li{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+#rx-list a{font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent)}
+#rx-list span{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin:8px 0 6px}
+#rx-list p{font-size:14px;color:var(--muted);line-height:1.45}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.lane{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);min-width:0}
+.lane h4{font-size:16px;margin-bottom:6px}
+.lane code,.demo code{font-family:var(--mono);font-size:12px;color:var(--accent);word-break:break-word}
+.lane ol{list-style:none;margin:12px 0;display:grid;gap:8px;min-height:96px;font-size:14px}
+.lane .res{font-family:var(--mono);font-size:13px;padding:8px 10px;border-radius:8px;background:var(--panel)}
+.bad{color:#f87171}.good{color:#4ade80}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+.demo textarea{width:100%;min-height:150px;font-family:var(--mono);font-size:13px;resize:vertical;margin-top:14px}
+#sc-out{list-style:none;display:grid;gap:8px;margin-top:12px;font-size:14px}
+#sc-out li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.ask div{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}
+.ask b{display:block;font-size:19px;line-height:1.25;margin-bottom:10px;letter-spacing:-.01em}
+.ask span{font-size:14px;color:var(--muted)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:20;padding:12px 20px;border-radius:999px;background:var(--accent);color:#1a0d08;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.fab:hover{filter:brightness(1.08)}
 </style>
 </head>
 <body>
@@ -88,11 +126,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
-  <div class="eyebrow">Portfolio · Hyderabad, India · Class of 2026</div>
+  <div class="pill"><i></i>Open to entry-level software and AI/ML roles</div>
+  <div class="eyebrow" style="margin-top:18px">Portfolio · Hyderabad, India · Class of 2026</div>
   <h1>I build software that <em>holds up</em> under tests.</h1>
   <p class="lead">Full-stack and AI/ML developer, B.E. Information Technology from CBIT Hyderabad. I write the tests first, ship the app, then measure what it does.</p>
   <div class="row">
-    <a class="btn solid" href="#work">See my work ↓</a>
+    <a class="btn solid" href="#demos">Try the live demos ↓</a>
+    <a class="btn" href="#work">See my work</a>
     <a class="btn" href="https://github.com/vijaysimhareddy14" target="_blank" rel="noopener">GitHub ↗</a>
     <a class="btn" href="https://www.linkedin.com/in/vijay-simha-reddy-91355a2a6" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
@@ -121,8 +161,50 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </div></section>
 
+<section class="sec" id="demos"><div class="wrap">
+  <div class="head"><span class="num">02</span><span class="eyebrow">Live demos</span></div>
+  <h2>Don't take my word. <em>Try it</em> here.</h2>
+
+  <div class="demo">
+    <span class="badge">● Live · real GitHub data</span>
+    <h3>Repo Explorer</h3>
+    <p class="note">The idea behind my Next.js project, running in this page. It reads the public GitHub API. Type any username, then search and sort.</p>
+    <div class="ctl">
+      <input id="rx-u" value="vijaysimhareddy14" aria-label="GitHub username" autocomplete="off">
+      <button class="btn sm solid" id="rx-go" type="button">Load repos</button>
+      <input id="rx-q" placeholder="Search name, language, description" aria-label="Search repositories">
+      <select id="rx-s" aria-label="Sort repositories"><option value="pushed">Recently pushed</option><option value="stars">Most stars</option><option value="name">Name A to Z</option></select>
+    </div>
+    <div class="rx-meta" id="rx-count">Loading…</div>
+    <ul id="rx-list"></ul>
+  </div>
+
+  <div class="demo">
+    <span class="badge sim">● Simulation · the idea behind Stubs</span>
+    <h3>Two buyers, one last seat</h3>
+    <p class="note">Press the button. Both buyers click at the same moment. The left lane checks first and writes later. The right lane uses one atomic SQL update, which is how Stubs prevents overselling.</p>
+    <div class="ctl"><button class="btn sm solid" id="ov-go" type="button">Both buyers click now</button><button class="btn sm" id="ov-reset" type="button">Reset</button></div>
+    <div class="vs">
+      <div class="lane"><h4>Check, then update</h4><code>SELECT seats; then UPDATE seats = seats - 1</code><ol id="ov-a"></ol><div class="res" id="ov-ra">Seats left: 1</div></div>
+      <div class="lane"><h4>One atomic update</h4><code>UPDATE events SET seats = seats - 1 WHERE id = ? AND seats &gt;= 1</code><ol id="ov-b"></ol><div class="res" id="ov-rb">Seats left: 1</div></div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <span class="badge sim">● Browser demo · the idea behind credwatch</span>
+    <h3>Secret scanner</h3>
+    <p class="note">Edit the text below. It flags lines that look like leaked credentials and masks the value. The values here are fake. credwatch itself is a Go command-line tool that also scans git history.</p>
+    <textarea id="sc-in" spellcheck="false" aria-label="Text to scan"># demo config, fake values
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+GITHUB_TOKEN=ghp_abcdefghijklmnopqrstuvwxyz0123456789
+db_password = "hunter2hunter2"
+DEBUG=true</textarea>
+    <ul id="sc-out"></ul>
+  </div>
+</div></section>
+
 <section class="sec" id="work"><div class="wrap">
-  <div class="head"><span class="num">02</span><span class="eyebrow">Selected work</span></div>
+  <div class="head"><span class="num">03</span><span class="eyebrow">Selected work</span></div>
   <h2>Five projects, each with something <em>measurable</em>.</h2>
   <div style="margin-top:40px">
 
@@ -216,7 +298,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 
 <section class="sec" id="tech"><div class="wrap">
-  <div class="head"><span class="num">03</span><span class="eyebrow">Toolkit</span></div>
+  <div class="head"><span class="num">04</span><span class="eyebrow">Toolkit</span></div>
   <h2>The tools I <em>reach for</em>.</h2>
   <div class="tech-grid">
     <div class="card"><h3>Languages</h3><p>Python, TypeScript, JavaScript, Go</p></div>
@@ -227,7 +309,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="head"><span class="num">04</span><span class="eyebrow">Publication</span></div>
+  <div class="head"><span class="num">05</span><span class="eyebrow">Publication</span></div>
   <h2>Research that went to a <em>conference</em>.</h2>
   <div class="paper">
     <div class="eyebrow">ICICIS 2026 · IEEE · accepted for oral presentation</div>
@@ -236,8 +318,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </div></section>
 
+<section class="sec"><div class="wrap">
+  <div class="head"><span class="num">06</span><span class="eyebrow">Interview starters</span></div>
+  <h2>Ask me <em>about</em> these.</h2>
+  <div class="ask">
+    <div><b>Why is one SQL update safer than check-then-write?</b><span>The core of Stubs, and the demo above.</span></div>
+    <div><b>What did the inference-time study find?</b><span>My ICICIS 2026 paper on explainable recommenders.</span></div>
+    <div><b>Why build a scanner with only the Go standard library?</b><span>Trade-offs I made in credwatch.</span></div>
+    <div><b>What would I fix first in my deepfake model?</b><span>Data, evaluation and what the metrics hide.</span></div>
+  </div>
+</div></section>
+
 <section class="sec contact" id="contact"><div class="wrap">
-  <div class="head"><span class="num">05</span><span class="eyebrow">Contact</span></div>
+  <div class="head"><span class="num">07</span><span class="eyebrow">Contact</span></div>
   <h2>Let's build something that <em>works</em>.</h2>
   <p style="color:var(--muted);margin-bottom:20px;max-width:52ch">Open to entry-level software engineering and AI/ML roles, and to internships. Email is the fastest way to reach me.</p>
   <a class="mail" href="mailto:vijaysimhakoyyada@gmail.com">vijaysimhakoyyada@gmail.com</a>
@@ -248,5 +341,55 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </div></section>
 <footer><div class="wrap"><span>© 2026 Vijay Simha Reddy Koyyada</span><a href="#top">Back to top ↑</a></div></footer>
+<a class="fab" href="mailto:vijaysimhakoyyada@gmail.com">Email me →</a>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var repos=[];
+function renderRepos(){
+  var q=$('rx-q').value.toLowerCase(),s=$('rx-s').value;
+  var l=repos.filter(function(r){return (r.name+' '+(r.description||'')+' '+(r.language||'')).toLowerCase().indexOf(q)>-1});
+  l.sort(function(a,b){if(s==='stars')return b.stargazers_count-a.stargazers_count;if(s==='name')return a.name.localeCompare(b.name);return new Date(b.pushed_at)-new Date(a.pushed_at)});
+  $('rx-count').textContent=l.length+' of '+repos.length+' public repositories';
+  $('rx-list').innerHTML=l.map(function(r){return '<li><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a><span>'+esc(r.language||'n/a')+' · ★ '+r.stargazers_count+' · pushed '+r.pushed_at.slice(0,10)+'</span><p>'+esc(r.description||'No description')+'</p></li>'}).join('');
+}
+function loadRepos(){
+  var u=$('rx-u').value.trim();if(!u)return;
+  $('rx-count').textContent='Loading…';
+  fetch('https://api.github.com/users/'+encodeURIComponent(u)+'/repos?per_page=100&type=owner')
+  .then(function(r){if(r.status===404)throw new Error('No GitHub user named '+u+'.');if(r.status===403)throw new Error('GitHub rate limit reached. Try again in a few minutes.');if(!r.ok)throw new Error('GitHub returned status '+r.status+'.');return r.json()})
+  .then(function(d){repos=d;renderRepos()})
+  .catch(function(e){repos=[];$('rx-list').innerHTML='';$('rx-count').textContent=e.message});
+}
+$('rx-go').addEventListener('click',loadRepos);
+$('rx-u').addEventListener('keydown',function(e){if(e.key==='Enter')loadRepos()});
+$('rx-q').addEventListener('input',renderRepos);
+$('rx-s').addEventListener('change',renderRepos);
+loadRepos();
+
+var timers=[];
+function line(id,html){var li=document.createElement('li');li.innerHTML=html;$(id).appendChild(li)}
+function ovReset(){timers.forEach(clearTimeout);timers=[];$('ov-a').innerHTML='';$('ov-b').innerHTML='';$('ov-ra').innerHTML='Seats left: 1';$('ov-rb').innerHTML='Seats left: 1';$('ov-go').disabled=false}
+function at(ms,f){timers.push(setTimeout(f,ms))}
+$('ov-go').addEventListener('click',function(){
+  ovReset();$('ov-go').disabled=true;
+  at(100,function(){line('ov-a','Buyer A reads seats = 1. OK.');line('ov-b','Buyer A sends the atomic update.')});
+  at(600,function(){line('ov-a','Buyer B reads seats = 1. OK.');line('ov-b','Buyer B sends the atomic update.')});
+  at(1200,function(){line('ov-a','Buyer A writes seats = 0. Booked.');line('ov-b','A: 1 row changed. <span class="good">Booked.</span>')});
+  at(1800,function(){line('ov-a','Buyer B writes seats = -1. <span class="bad">Booked too.</span>');line('ov-b','B: 0 rows changed. <span class="good">Sold out, rejected.</span>')});
+  at(2200,function(){$('ov-ra').innerHTML='<span class="bad">Seats left: -1. Oversold.</span>';$('ov-rb').innerHTML='<span class="good">Seats left: 0. Correct.</span>'});
+});
+$('ov-reset').addEventListener('click',ovReset);
+
+var rules=[['AWS access key',/AKIA[0-9A-Z]{16}/],['GitHub token',/ghp_[A-Za-z0-9]{36}/],['Private key block',/-----BEGIN [A-Z ]*PRIVATE KEY-----/],['Hard-coded password',/(password|passwd|secret)\s*[:=]\s*["'][^"']{6,}["']/i]];
+function scan(){
+  var out=[];
+  $('sc-in').value.split('\n').forEach(function(ln,i){rules.forEach(function(r){var m=ln.match(r[1]);if(m){out.push('<li><b>'+esc(r[0])+'</b><span>line '+(i+1)+'</span><code>'+esc(m[0].slice(0,4))+'••••••••</code></li>')}})});
+  $('sc-out').innerHTML=out.length?out.join(''):'<li><span class="good">No secrets found.</span></li>';
+}
+$('sc-in').addEventListener('input',scan);scan();
+})();
+</script>
 </body>
 </html>
