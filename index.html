@@ -117,12 +117,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .ask span{font-size:14px;color:var(--muted)}
 .fab{position:fixed;right:18px;bottom:18px;z-index:20;padding:12px 20px;border-radius:999px;background:var(--accent);color:#1a0d08;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .fab:hover{filter:brightness(1.08)}
+.research .num,.research em{color:#a78bfa}
+.paper.hl{border-color:#a78bfa;background:linear-gradient(135deg,rgba(167,139,250,.16),var(--panel) 65%);box-shadow:0 0 0 1px rgba(167,139,250,.25)}
+.paper.hl h3{color:#e9e3ff}
+.vbadge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1b1233;background:#a78bfa;padding:5px 12px;border-radius:999px;font-weight:500}
+.frame{width:100%;height:780px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:8px}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
   <a class="name" href="#top">Vijay Simha Reddy</a>
-  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#tech">Tech</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#research">Research</a><a href="#work">Work</a><a href="#about">About</a><a href="#tech">Tech</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
@@ -145,8 +150,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 </main>
 
+<section class="sec research" id="research"><div class="wrap">
+  <div class="head"><span class="num">01</span><span class="eyebrow">Publication</span></div>
+  <h2>Published research, accepted at an <em>IEEE conference</em>.</h2>
+  <div class="paper hl">
+    <div class="vbadge">Accepted for oral presentation</div>
+    <div class="eyebrow" style="margin-top:14px">ICICIS 2026 · IEEE · accepted for oral presentation</div>
+    <h3>A Systematic Evaluation of Inference-Time Strategies in Knowledge Graph-Based Explainable Recommendation Systems</h3>
+    <p>Written with my project guide. It compares strategies applied at inference time in recommender systems that explain their suggestions through knowledge graphs.</p>
+  </div>
+</div></section>
+
 <section class="sec" id="about"><div class="wrap">
-  <div class="head"><span class="num">01</span><span class="eyebrow">About</span></div>
+  <div class="head"><span class="num">02</span><span class="eyebrow">About</span></div>
   <h2>Engineering with a habit of <em>checking</em>.</h2>
   <div class="about">
     <div>
@@ -162,21 +178,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 
 <section class="sec" id="demos"><div class="wrap">
-  <div class="head"><span class="num">02</span><span class="eyebrow">Live demos</span></div>
+  <div class="head"><span class="num">03</span><span class="eyebrow">Live demos</span></div>
   <h2>Don't take my word. <em>Try it</em> here.</h2>
 
   <div class="demo">
-    <span class="badge">● Live · real GitHub data</span>
-    <h3>Repo Explorer</h3>
-    <p class="note">The idea behind my Next.js project, running in this page. It reads the public GitHub API. Type any username, then search and sort.</p>
-    <div class="ctl">
-      <input id="rx-u" value="vijaysimhareddy14" aria-label="GitHub username" autocomplete="off">
-      <button class="btn sm solid" id="rx-go" type="button">Load repos</button>
-      <input id="rx-q" placeholder="Search name, language, description" aria-label="Search repositories">
-      <select id="rx-s" aria-label="Sort repositories"><option value="pushed">Recently pushed</option><option value="stars">Most stars</option><option value="name">Name A to Z</option></select>
-    </div>
-    <div class="rx-meta" id="rx-count">Loading…</div>
-    <ul id="rx-list"></ul>
+    <span class="badge">● Live app · deployed on Vercel</span>
+    <h3>Crypto Forecast Lab</h3>
+    <p class="note">A real deployed app. It loads live prices and trains an LSTM or GRU in your browser, then tests it against a "same as yesterday" baseline. Press Train and forecast inside the frame.</p>
+    <div class="ctl"><a class="btn sm solid" href="https://crypto-forecast-lab.vercel.app/" target="_blank" rel="noopener">Open full page ↗</a><a class="btn sm" href="https://github.com/vijaysimhareddy14/crypto-forecast-lab" target="_blank" rel="noopener">Source code ↗</a></div>
+    <iframe class="frame" src="https://crypto-forecast-lab.vercel.app/" title="Crypto Forecast Lab live app" loading="lazy"></iframe>
   </div>
 
   <div class="demo">
@@ -204,7 +214,7 @@ DEBUG=true</textarea>
 </div></section>
 
 <section class="sec" id="work"><div class="wrap">
-  <div class="head"><span class="num">03</span><span class="eyebrow">Selected work</span></div>
+  <div class="head"><span class="num">04</span><span class="eyebrow">Selected work</span></div>
   <h2>Five projects, each with something <em>measurable</em>.</h2>
   <div style="margin-top:40px">
 
@@ -228,18 +238,20 @@ DEBUG=true</textarea>
 
   <article class="proj">
     <div>
-      <div class="tag">Web app · Next.js</div>
-      <h3>Repo Explorer</h3>
-      <p>Type a GitHub username and browse their public repositories. Search by name, filter, and sort without leaving the page.</p>
-      <a class="link" href="https://github.com/vijaysimhareddy14/repo-explorer" target="_blank" rel="noopener">View on GitHub ↗</a>
+      <div class="tag">Live app · TensorFlow.js</div>
+      <h3>Crypto Forecast Lab</h3>
+      <p>A deployed web app that trains an LSTM or GRU in the visitor's browser on live prices, then checks it against a same-as-yesterday baseline.</p>
+      <a class="link" href="https://crypto-forecast-lab.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+      <a class="link" style="margin-left:18px" href="https://github.com/vijaysimhareddy14/crypto-forecast-lab" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <div class="card">
       <ul>
-        <li>Reads live data from the GitHub REST API</li>
-        <li>No database and no login needed</li>
-        <li>Typed end to end with TypeScript</li>
+        <li>Trains in the browser, with no backend</li>
+        <li>Tested on 14 unseen days, one step ahead</li>
+        <li>Reports honestly when it loses to the baseline</li>
+        <li>7-day forecast with a volatility band</li>
       </ul>
-      <div class="chips"><span class="chip">Next.js 14</span><span class="chip">React 18</span><span class="chip">TypeScript</span><span class="chip">CSS</span></div>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">TensorFlow.js</span><span class="chip">LSTM</span><span class="chip">GRU</span></div>
     </div>
   </article>
 
@@ -298,7 +310,7 @@ DEBUG=true</textarea>
 </div></section>
 
 <section class="sec" id="tech"><div class="wrap">
-  <div class="head"><span class="num">04</span><span class="eyebrow">Toolkit</span></div>
+  <div class="head"><span class="num">05</span><span class="eyebrow">Toolkit</span></div>
   <h2>The tools I <em>reach for</em>.</h2>
   <div class="tech-grid">
     <div class="card"><h3>Languages</h3><p>Python, TypeScript, JavaScript, Go</p></div>
@@ -308,15 +320,7 @@ DEBUG=true</textarea>
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="head"><span class="num">05</span><span class="eyebrow">Publication</span></div>
-  <h2>Research that went to a <em>conference</em>.</h2>
-  <div class="paper">
-    <div class="eyebrow">ICICIS 2026 · IEEE · accepted for oral presentation</div>
-    <h3>A Systematic Evaluation of Inference-Time Strategies in Knowledge Graph-Based Explainable Recommendation Systems</h3>
-    <p>Written with my project guide. It compares strategies applied at inference time in recommender systems that explain their suggestions through knowledge graphs.</p>
-  </div>
-</div></section>
+
 
 <section class="sec"><div class="wrap">
   <div class="head"><span class="num">06</span><span class="eyebrow">Interview starters</span></div>
@@ -346,27 +350,6 @@ DEBUG=true</textarea>
 (function(){
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var repos=[];
-function renderRepos(){
-  var q=$('rx-q').value.toLowerCase(),s=$('rx-s').value;
-  var l=repos.filter(function(r){return (r.name+' '+(r.description||'')+' '+(r.language||'')).toLowerCase().indexOf(q)>-1});
-  l.sort(function(a,b){if(s==='stars')return b.stargazers_count-a.stargazers_count;if(s==='name')return a.name.localeCompare(b.name);return new Date(b.pushed_at)-new Date(a.pushed_at)});
-  $('rx-count').textContent=l.length+' of '+repos.length+' public repositories';
-  $('rx-list').innerHTML=l.map(function(r){return '<li><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a><span>'+esc(r.language||'n/a')+' · ★ '+r.stargazers_count+' · pushed '+r.pushed_at.slice(0,10)+'</span><p>'+esc(r.description||'No description')+'</p></li>'}).join('');
-}
-function loadRepos(){
-  var u=$('rx-u').value.trim();if(!u)return;
-  $('rx-count').textContent='Loading…';
-  fetch('https://api.github.com/users/'+encodeURIComponent(u)+'/repos?per_page=100&type=owner')
-  .then(function(r){if(r.status===404)throw new Error('No GitHub user named '+u+'.');if(r.status===403)throw new Error('GitHub rate limit reached. Try again in a few minutes.');if(!r.ok)throw new Error('GitHub returned status '+r.status+'.');return r.json()})
-  .then(function(d){repos=d;renderRepos()})
-  .catch(function(e){repos=[];$('rx-list').innerHTML='';$('rx-count').textContent=e.message});
-}
-$('rx-go').addEventListener('click',loadRepos);
-$('rx-u').addEventListener('keydown',function(e){if(e.key==='Enter')loadRepos()});
-$('rx-q').addEventListener('input',renderRepos);
-$('rx-s').addEventListener('change',renderRepos);
-loadRepos();
 
 var timers=[];
 function line(id,html){var li=document.createElement('li');li.innerHTML=html;$(id).appendChild(li)}
